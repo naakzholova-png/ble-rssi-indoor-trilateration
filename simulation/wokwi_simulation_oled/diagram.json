@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "author": "Nargiza Akzholova",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "potX", "top": -60, "left": 220, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "potY", "top": 80, "left": 220, "attrs": {} },
+    { "type": "board-ssd1306", "id": "oled", "top": -150, "left": 0, "attrs": { "i2cAddress": "0x3c" } },
+    { "type": "wokwi-slide-switch", "id": "sw", "top": 230, "left": 220, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "potX:VCC", "esp:3V3", "red", [] ],
+    [ "potX:GND", "esp:GND.1", "black", [] ],
+    [ "potX:SIG", "esp:34", "green", [] ],
+    [ "potY:VCC", "esp:3V3", "red", [] ],
+    [ "potY:GND", "esp:GND.1", "black", [] ],
+    [ "potY:SIG", "esp:35", "blue", [] ],
+    [ "oled:GND", "esp:GND.2", "black", [] ],
+    [ "oled:VCC", "esp:3V3", "red", [] ],
+    [ "oled:SCL", "esp:22", "yellow", [] ],
+    [ "oled:SDA", "esp:21", "orange", [] ],
+    [ "sw:1", "esp:GND.2", "black", [] ],
+    [ "sw:2", "esp:4", "violet", [] ]
+  ],
+  "dependencies": {}
+}
