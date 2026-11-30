@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "author": "Nargiza Akzholova",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "potX", "top": -60, "left": 200, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "potY", "top": 80, "left": 200, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "potX:VCC", "esp:3V3", "red", [] ],
+    [ "potX:GND", "esp:GND.1", "black", [] ],
+    [ "potX:SIG", "esp:34", "green", [] ],
+    [ "potY:VCC", "esp:3V3", "red", [] ],
+    [ "potY:GND", "esp:GND.1", "black", [] ],
+    [ "potY:SIG", "esp:35", "blue", [] ]
+  ],
+  "dependencies": {}
+}
